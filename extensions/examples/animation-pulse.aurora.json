@@ -1,0 +1,21 @@
+{
+  "format": "aurora-pack",
+  "version": 1,
+  "kind": "animation",
+  "id": "example.pulse-animation",
+  "name": "示例：脉冲动画",
+  "description": "自定义动画 CSS 与逐帧代码示例。",
+  "author": "AURORA SDK",
+  "animations": [
+    {
+      "id": "pulse-glow",
+      "name": "脉冲光",
+      "description": "让场景辉光以自定义节奏呼吸。",
+      "css": "[data-motion='pulse-glow'] .scene-glow { animation: auroraPulse 4s ease-in-out infinite !important; } @keyframes auroraPulse { 0%,100% { opacity: .25; transform: scale(.96); } 50% { opacity: .8; transform: scale(1.04); } }",
+      "code": "ctx.root.style.setProperty('--pulse-t', String(ctx.t));"
+    }
+  ],
+  "theme": {
+    "motion": { "preset": "pulse-glow", "speed": 1, "intensity": 1.2 }
+  }
+}

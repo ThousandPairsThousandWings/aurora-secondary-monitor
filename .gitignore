@@ -1,0 +1,11 @@
+node_modules/
+dist/
+runtime/
+.gh/
+.npm-cache/
+.tools/
+*.log
+.test-userdata/
+installer/payload.zip
+.DS_Store
+Thumbs.db

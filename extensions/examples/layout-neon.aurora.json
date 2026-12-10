@@ -1,0 +1,27 @@
+{
+  "format": "aurora-pack",
+  "version": 1,
+  "kind": "layout",
+  "id": "example.neon-layout",
+  "name": "示例：霓虹布局",
+  "description": "一个不带自定义组件的布局 + 主题设置。",
+  "author": "AURORA SDK",
+  "theme": {
+    "accent": "#8b5cf6",
+    "accent2": "#22d3ee",
+    "customBg": "builtin:neon-horizon",
+    "motion": { "preset": "lively", "speed": 1.1, "intensity": 1.1 }
+  },
+  "layout": {
+    "width": 1600,
+    "height": 900,
+    "widgets": [
+      { "id": "w-header", "type": "header", "label": "状态总览", "x": 56, "y": 40, "w": 1488, "h": 88, "enabled": true },
+      { "id": "w-cpu", "type": "cpu", "label": "处理器", "x": 56, "y": 156, "w": 448, "h": 330, "enabled": true },
+      { "id": "w-gpu", "type": "gpu", "label": "显卡", "x": 520, "y": 156, "w": 448, "h": 330, "enabled": true },
+      { "id": "w-memory", "type": "memory", "label": "内存", "x": 984, "y": 156, "w": 248, "h": 330, "enabled": true },
+      { "id": "w-network", "type": "network", "label": "网络吞吐", "x": 56, "y": 502, "w": 528, "h": 354, "enabled": true },
+      { "id": "w-uptime", "type": "uptime", "label": "运行时长", "x": 1288, "y": 502, "w": 256, "h": 354, "enabled": true }
+    ]
+  }
+}

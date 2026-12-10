@@ -1,0 +1,35 @@
+{
+  "format": "aurora-pack",
+  "version": 1,
+  "kind": "bundle",
+  "id": "example.custom-clock",
+  "name": "示例：系统时钟组件",
+  "description": "演示自定义 HTML/CSS/JS 小组件和 props。",
+  "author": "AURORA SDK",
+  "theme": {
+    "accent": "#66e3ff",
+    "motion": { "preset": "calm", "speed": 1.1, "intensity": 1 }
+  },
+  "widgets": [
+    {
+      "type": "custom:system-clock",
+      "name": "系统时钟",
+      "en": "SYSTEM CLOCK",
+      "width": 320,
+      "height": 180,
+      "description": "自定义小组件示例：读取 ctx.data 并更新 DOM。",
+      "html": "<div class='aw-clock'><b data-clock>--:--:--</b><span data-host>等待数据</span><em data-props>props 示例</em></div>",
+      "css": ".aw-clock { height:100%; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:22px; box-sizing:border-box; }.aw-clock b { font-size:34px; letter-spacing:1px; color:#fff; }.aw-clock span,.aw-clock em { font-style:normal; font-size:11px; color:rgba(220,240,250,.65); }",
+      "script": "return { update(ctx) { const d = new Date(); ctx.setText('[data-clock]', d.toLocaleTimeString('zh-CN', { hour12: false })); ctx.setText('[data-host]', ctx.data?.host || '等待硬件数据'); ctx.setText('[data-props]', JSON.stringify(ctx.widget.props || {})); } }",
+      "defaultProps": { "showSeconds": true }
+    }
+  ],
+  "layout": {
+    "width": 1600,
+    "height": 900,
+    "widgets": [
+      { "id": "w-header", "type": "header", "label": "状态总览", "x": 56, "y": 40, "w": 900, "h": 100, "enabled": true },
+      { "id": "w-clock", "type": "custom:system-clock", "label": "系统时钟", "x": 972, "y": 40, "w": 572, "h": 100, "enabled": true, "props": { "showSeconds": true } }
+    ]
+  }
+}

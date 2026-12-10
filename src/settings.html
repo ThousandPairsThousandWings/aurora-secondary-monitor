@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: blob:; font-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURORA Studio · 监控画布</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="styles/settings.css">
+</head>
+<body class="studio-body">
+  <div class="studio">
+    <header class="studio-bar">
+      <div class="studio-brand">
+        <div class="studio-orb"><span></span></div>
+        <div class="studio-brand-copy">
+          <div class="studio-name">AURORA <span>STUDIO</span></div>
+          <div class="studio-sub">副屏监控画布</div>
+        </div>
+        <span class="studio-version" id="studio-version">v1.0</span>
+      </div>
+
+      <nav class="studio-tabs" id="studio-tabs">
+        <button type="button" class="studio-tab is-active" data-tab="canvas"><span data-icon="grid"></span><span>画布</span></button>
+        <button type="button" class="studio-tab" data-tab="appearance"><span data-icon="brush"></span><span>外观</span></button>
+        <button type="button" class="studio-tab" data-tab="screen"><span data-icon="monitor"></span><span>屏幕</span></button>
+        <button type="button" class="studio-tab" data-tab="behavior"><span data-icon="bolt"></span><span>行为</span></button>
+        <button type="button" class="studio-tab" data-tab="extensions"><span data-icon="grid"></span><span>扩展</span></button>
+      </nav>
+
+      <div class="studio-actions">
+        <span class="save-state" id="save-state"><i></i><span>已同步</span></span>
+        <button type="button" class="soft-btn" id="btn-open-dashboard">打开监控</button>
+        <button type="button" class="primary-btn" id="btn-done">应用</button>
+      </div>
+
+      <div class="window-buttons">
+        <button type="button" class="window-btn" id="win-min" aria-label="最小化"><span data-icon="minimize"></span></button>
+        <button type="button" class="window-btn" id="win-max" aria-label="最大化"><span data-icon="maximize"></span></button>
+        <button type="button" class="window-btn window-close" id="win-close" aria-label="关闭"><span data-icon="close"></span></button>
+      </div>
+    </header>
+
+    <div class="studio-main">
+      <section class="canvas-area">
+        <div class="canvas-toolbar">
+          <div class="display-pill" id="toolbar-display">
+            <i class="online-dot"></i>
+            <span id="toolbar-display-label">识别显示器…</span>
+          </div>
+          <div class="canvas-tools">
+            <button type="button" class="tool-btn tool-accent" id="btn-add"><span data-icon="plus"></span>添加组件</button>
+            <button type="button" class="tool-btn" id="btn-grid"><span data-icon="grid"></span>网格</button>
+            <button type="button" class="tool-btn" id="btn-snap"><span data-icon="check"></span>吸附</button>
+            <span class="toolbar-divider"></span>
+            <span class="zoom-label" id="zoom-label">100%</span>
+            <button type="button" class="tool-btn" id="btn-fit"><span data-icon="monitor"></span>适应</button>
+          </div>
+        </div>
+
+        <div class="canvas-viewport" id="canvas-viewport">
+          <div class="artboard-shell" id="artboard-shell">
+            <div class="artboard" id="artboard" data-design-w="1600" data-design-h="900">
+              <div class="preview-scene" id="preview-scene"></div>
+              <div class="preview-widgets" id="preview-widgets"></div>
+              <div class="grid-overlay" id="grid-overlay" hidden></div>
+              <div class="safe-area" id="safe-area"></div>
+              <div class="canvas-badge"><span class="badge-dot"></span><b id="canvas-screen-name">副屏画布</b><span>1600 × 900</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-hint">
+          <span>拖动组件调整位置</span><span class="dot-sep"></span>
+          <span>拖拽边角等比缩放</span><span class="dot-sep"></span>
+          <span>方向键微调 / Shift 加速</span><span class="dot-sep"></span>
+          <span>Alt 暂时关闭吸附</span>
+        </div>
+      </section>
+
+      <aside class="inspector" id="inspector">
+        <div class="inspector-loading">正在载入画布…</div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="library-modal" hidden>
+    <div class="modal library-modal" role="dialog" aria-modal="true" aria-labelledby="library-title">
+      <header class="modal-head">
+        <div>
+          <h2 id="library-title">组件库</h2>
+          <p>把想要的硬件信息放到画布上，可重复添加</p>
+        </div>
+        <button type="button" class="icon-btn" id="library-close" aria-label="关闭"><span data-icon="close"></span></button>
+      </header>
+      <div class="library-grid" id="library-grid"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="wallpaper-modal" hidden>
+    <div class="modal wallpaper-modal" role="dialog" aria-modal="true" aria-labelledby="wallpaper-title">
+      <header class="modal-head">
+        <div>
+          <h2 id="wallpaper-title">壁纸库</h2>
+          <p>点击任意壁纸立即应用，无需额外保存</p>
+        </div>
+        <button type="button" class="icon-btn" id="wallpaper-close" aria-label="关闭"><span data-icon="close"></span></button>
+      </header>
+      <div class="wallpaper-modal-body">
+        <section class="wallpaper-section">
+          <div class="wallpaper-section-head">
+            <h3>精选壁纸</h3>
+            <span>内置 2K 艺术壁纸</span>
+          </div>
+          <div class="wallpaper-grid" id="wallpaper-grid"></div>
+        </section>
+      </div>
+      <footer class="wallpaper-footer">
+        <button type="button" class="soft-btn" id="wallpaper-upload"><span data-icon="upload"></span>选择本地图片</button>
+        <button type="button" class="soft-btn" id="wallpaper-global" hidden>跟随全局背景</button>
+        <button type="button" class="soft-btn" id="wallpaper-clear"><span data-icon="reset"></span>恢复默认壁纸</button>
+        <span class="wallpaper-footer-note">所有壁纸均为本地资源</span>
+        <button type="button" class="primary-btn" id="wallpaper-done">完成</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="setup-gate" id="setup-gate" hidden>
+    <div class="setup-gate-card" role="dialog" aria-modal="true" aria-labelledby="setup-gate-title">
+      <span class="setup-gate-kicker">DEFAULT LAYOUT</span>
+      <h2 id="setup-gate-title">默认布局已准备好</h2>
+      <p>监控面板将输出到 <b id="setup-gate-display">当前屏幕</b>。可以直接使用默认布局，或者新建一套自定义布局后再调整组件、壁纸和光效。</p>
+      <div class="setup-gate-actions">
+        <button type="button" class="soft-btn" id="setup-gate-default">应用默认布局</button>
+        <button type="button" class="primary-btn" id="setup-gate-new">新建自定义布局</button>
+      </div>
+      <button type="button" class="setup-gate-switch" id="setup-gate-switch">重新选择显示器</button>
+      <small>只有新建自定义布局后，画布编辑和外观设置才会解锁。</small>
+    </div>
+  </div>
+
+  <div class="studio-toast" id="studio-toast" role="status"></div>
+
+  <script src="js/error-capture.js"></script>
+  <script src="js/dev-mock.js"></script>
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>

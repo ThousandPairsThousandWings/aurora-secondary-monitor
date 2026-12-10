@@ -1,0 +1,177 @@
+{
+  "schema": 6,
+  "identity": {
+    "name": "AURORA 副屏监控",
+    "shortName": "AURORA"
+  },
+  "theme": {
+    "preset": "custom",
+    "accent": "#66e3ff",
+    "accent2": "#a78bfa",
+    "customBg": "builtin:sunflower-field",
+    "bgDim": 0.12,
+    "bgBlur": 0,
+    "glassOpacity": 0.22,
+    "glassBlur": 30,
+    "border": 0.46,
+    "radius": 28,
+    "light": 1.05,
+    "noise": 0.03,
+    "fontScale": 1,
+    "animations": true,
+    "specular": true,
+    "customCss": "",
+    "motion": {
+      "preset": "system",
+      "speed": 1,
+      "intensity": 1,
+      "code": ""
+    }
+  },
+  "layout": {
+    "width": 1600,
+    "height": 900,
+    "snap": 8,
+    "showGrid": false,
+    "safeArea": true
+  },
+  "screen": {
+    "target": "auto",
+    "fullscreen": true,
+    "alwaysOnTop": true,
+    "width": 1280,
+    "height": 800,
+    "autoHideCursor": true,
+    "backgrounds": {}
+  },
+  "behavior": {
+    "refreshMs": 1000,
+    "autostart": false,
+    "startHidden": false,
+    "alerts": true,
+    "toast": true,
+    "showControls": true,
+    "thresholds": {
+      "cpu": 85,
+      "gpu": 90,
+      "memory": 90,
+      "temp": 85
+    }
+  },
+  "widgets": [
+    {
+      "id": "w-header",
+      "type": "header",
+      "label": "状态总览",
+      "x": 56,
+      "y": 40,
+      "w": 900,
+      "h": 100,
+      "enabled": true,
+      "accent": null
+    },
+    {
+      "id": "w-cpu",
+      "type": "cpu",
+      "label": "处理器",
+      "x": 56,
+      "y": 156,
+      "w": 448,
+      "h": 330,
+      "enabled": true,
+      "accent": null
+    },
+    {
+      "id": "w-gpu",
+      "type": "gpu",
+      "label": "显卡",
+      "x": 520,
+      "y": 156,
+      "w": 448,
+      "h": 330,
+      "enabled": true,
+      "accent": null
+    },
+    {
+      "id": "w-music",
+      "type": "music",
+      "label": "正在播放",
+      "x": 972,
+      "y": 40,
+      "w": 572,
+      "h": 100,
+      "enabled": true,
+      "accent": null
+    },
+    {
+      "id": "w-memory",
+      "type": "memory",
+      "label": "内存",
+      "x": 984,
+      "y": 156,
+      "w": 248,
+      "h": 330,
+      "enabled": true,
+      "accent": null
+    },
+    {
+      "id": "w-thermal",
+      "type": "thermal",
+      "label": "温度",
+      "x": 1248,
+      "y": 156,
+      "w": 296,
+      "h": 330,
+      "enabled": true,
+      "accent": null
+    },
+    {
+      "id": "w-network",
+      "type": "network",
+      "label": "网络吞吐",
+      "x": 56,
+      "y": 502,
+      "w": 528,
+      "h": 354,
+      "enabled": true,
+      "accent": null
+    },
+    {
+      "id": "w-disk",
+      "type": "disk",
+      "label": "磁盘读写",
+      "x": 600,
+      "y": 502,
+      "w": 400,
+      "h": 354,
+      "enabled": true,
+      "accent": null
+    },
+    {
+      "id": "w-storage",
+      "type": "storage",
+      "label": "存储空间",
+      "x": 1016,
+      "y": 502,
+      "w": 256,
+      "h": 354,
+      "enabled": true,
+      "accent": null
+    },
+    {
+      "id": "w-uptime",
+      "type": "uptime",
+      "label": "运行时长",
+      "x": 1288,
+      "y": 502,
+      "w": 256,
+      "h": 354,
+      "enabled": true,
+      "accent": null
+    }
+  ],
+  "setup": {
+    "completed": false,
+    "mode": "default"
+  }
+}

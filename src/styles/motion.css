@@ -1,0 +1,77 @@
+/* AURORA motion presets. Custom CSS / extension animation CSS is injected after this file. */
+
+[data-motion="calm"] .aurora-a {
+  animation-duration: 54s !important;
+  animation-timing-function: ease-in-out !important;
+}
+
+[data-motion="calm"] .aurora-b {
+  animation-duration: 66s !important;
+}
+
+[data-motion="calm"] .aurora-c {
+  animation-duration: 78s !important;
+}
+
+[data-motion="calm"] .scene-mesh {
+  animation-duration: 88s !important;
+}
+
+[data-motion="calm"] .scene-sheen {
+  animation-duration: 96s !important;
+  opacity: calc(0.3 * var(--motion-intensity, 1)) !important;
+}
+
+[data-motion="calm"] .brand-orbit,
+[data-motion="calm"] .splash-orb span {
+  animation-duration: 28s !important;
+}
+
+[data-motion="lively"] .aurora-a {
+  animation-duration: 15s !important;
+}
+
+[data-motion="lively"] .aurora-b {
+  animation-duration: 19s !important;
+}
+
+[data-motion="lively"] .aurora-c {
+  animation-duration: 23s !important;
+}
+
+[data-motion="lively"] .scene-mesh {
+  animation-duration: 26s !important;
+}
+
+[data-motion="lively"] .scene-sheen {
+  animation-duration: 28s !important;
+  opacity: calc(0.7 * var(--motion-intensity, 1)) !important;
+}
+
+[data-motion="lively"] .glass-sweep {
+  animation-duration: 7s !important;
+}
+
+[data-motion="still"] *,
+[data-motion="still"] *::before,
+[data-motion="still"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+[data-motion="still"] .scene-sheen,
+[data-motion="still"] .scene-noise,
+[data-motion="still"] .aurora {
+  opacity: 0.25 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion="system"] *,
+  [data-motion="calm"] *,
+  [data-motion="lively"] * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

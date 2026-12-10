@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: blob:; font-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURORA 副屏监控</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+  <div id="scene-root" class="scene-root" aria-hidden="true"></div>
+
+  <main class="dashboard-stage" id="stage">
+    <div class="artboard-shell" id="artboard-shell">
+      <div class="artboard" id="artboard" style="width:1600px;height:900px">
+        <div class="widgets-layer" id="widgets" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="hot-controls" id="hot-controls">
+    <button class="hot-btn" type="button" data-action="settings" title="设置画布 (Ctrl+Alt+M)">
+      <span class="hot-icon" data-icon="settings"></span><span class="hot-label">设置</span>
+    </button>
+    <button class="hot-btn" type="button" data-action="fullscreen" title="切换全屏 (Ctrl+Alt+F)">
+      <span class="hot-icon" data-icon="monitor"></span><span class="hot-label">全屏</span>
+    </button>
+    <button class="hot-btn" type="button" data-action="hide" title="隐藏面板 (Ctrl+Alt+H)">
+      <span class="hot-icon" data-icon="eyeOff"></span><span class="hot-label">隐藏</span>
+    </button>
+  </div>
+
+  <div class="toast-stack" id="toasts"></div>
+
+  <div class="splash" id="splash">
+    <div class="splash-orb"><span></span><span></span><span></span></div>
+    <div class="splash-name">AURORA</div>
+    <div class="splash-sub">正在连接硬件遥测…</div>
+    <div class="splash-line"><i></i></div>
+  </div>
+
+  <script src="js/error-capture.js"></script>
+  <script src="js/dev-mock.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

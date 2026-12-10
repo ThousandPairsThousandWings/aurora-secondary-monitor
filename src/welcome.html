@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: blob:; font-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURORA 首次设置</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="styles/welcome.css">
+</head>
+<body class="welcome-body">
+  <div class="welcome-bg" aria-hidden="true"></div>
+  <div class="welcome-scrim" aria-hidden="true"></div>
+
+  <header class="welcome-top">
+    <div class="welcome-brand">
+      <span class="welcome-orb"><i></i></span>
+      <div>
+        <b>AURORA</b>
+        <em>首次设置</em>
+      </div>
+    </div>
+    <div class="welcome-window-actions">
+      <button type="button" class="welcome-win-btn" id="welcome-close" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="welcome-shell">
+    <div class="welcome-intro">
+      <span class="welcome-kicker">DISPLAY SETUP</span>
+      <h1>选择监控面板要显示的屏幕</h1>
+      <p>主屏可以继续办公，监控面板会全屏输出到所选的屏幕。</p>
+    </div>
+
+    <section class="welcome-display-panel">
+      <div class="welcome-panel-head">
+        <div>
+          <h2>显示器</h2>
+          <p>选择一块屏幕作为 AURORA 的画布</p>
+        </div>
+        <button type="button" class="welcome-refresh" id="welcome-refresh">重新检测</button>
+      </div>
+      <div class="welcome-display-grid" id="welcome-displays" aria-live="polite"></div>
+      <div class="welcome-empty" id="welcome-empty" hidden>
+        暂时没有检测到显示器，请检查连接后重新检测。
+      </div>
+    </section>
+
+    <div class="welcome-note">
+      <span class="welcome-note-mark">i</span>
+      <p id="welcome-note-copy">进入设置后，可以直接使用默认布局，也可以点击“新建自定义布局”后再修改组件、壁纸和光效。</p>
+    </div>
+
+    <footer class="welcome-actions">
+      <button type="button" class="welcome-btn welcome-btn-ghost" id="welcome-quit">退出</button>
+      <div class="welcome-action-main">
+        <button type="button" class="welcome-btn welcome-btn-soft" id="welcome-default">使用默认布局</button>
+        <button type="button" class="welcome-btn welcome-btn-primary" id="welcome-settings">进入设置</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="welcome-status" id="welcome-status" role="status"></div>
+
+  <script src="js/dev-mock.js"></script>
+  <script type="module" src="js/welcome.js"></script>
+</body>
+</html>

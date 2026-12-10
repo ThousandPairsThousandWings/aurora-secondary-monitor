@@ -1,7 +1,7 @@
 import { hexToRgb } from './format.js';
 import { resolveWallpaperRef } from './wallpapers.js';
 
-const DEFAULT_WALLPAPER = 'builtin:sunflower-field';
+const DEFAULT_WALLPAPER = 'builtin:aurora-drift';
 
 export function resolveBackground(config, displayId) {
   const base = config.theme || {};

@@ -4,7 +4,7 @@
 
 ![AURORA 副屏监控仪表盘](docs/dashboard.png)
 
-默认壁纸已切换为你提供的 `01_全屏_2560x1440.png`，并加入壁纸库（向日葵花海），可在设置中随时更换。
+默认壁纸为程序生成的原创 **极光雪原**（2560×1440，CC0），可在设置中随时更换。
 
 ## 首次启动流程
 
@@ -36,7 +36,7 @@
 
 ## 安装
 
-从 [GitHub Releases](https://github.com/ThousandPairsThousandWings/aurora-secondary-monitor/releases/latest) 下载 `AURORA-Setup-1.10.1.exe`，按向导安装。安装程序默认会把程序放入 `C:\Program Files\AURORA`，并创建桌面/开始菜单快捷方式和卸载项；启动安装/卸载时会弹出 Windows UAC（用户账户控制），询问是否允许此应用对你的设备进行更改；点击“是”继续。
+从 [GitHub Releases](https://github.com/ThousandPairsThousandWings/aurora-secondary-monitor/releases/latest) 下载 `AURORA-Setup-1.10.2.exe`，按向导安装。安装程序默认会把程序放入 `C:\Program Files\AURORA`，并创建桌面/开始菜单快捷方式和卸载项；启动安装/卸载时会弹出 Windows UAC（用户账户控制），询问是否允许此应用对你的设备进行更改；点击“是”继续。
 
 安装器使用独立解压流程，不依赖 NSIS 临时文件；如果 Windows 提示“无法验证发布者”，选择“运行”即可（安装包未做商业代码签名）。
 

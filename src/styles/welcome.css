@@ -8,7 +8,7 @@
 .welcome-bg {
   position: fixed;
   inset: -2%;
-  background: url("../assets/wallpapers/sunflower-field.jpg") center / cover no-repeat;
+  background: url("../assets/wallpapers/aurora-drift.jpg") center / cover no-repeat;
   transform: scale(1.02);
   filter: saturate(1.02) brightness(0.88);
 }

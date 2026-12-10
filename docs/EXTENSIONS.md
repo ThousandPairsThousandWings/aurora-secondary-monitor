@@ -66,7 +66,7 @@ AURORA 的布局、主题、动画和自定义组件都使用同一个可导入�
 "theme": {
   "accent": "#66e3ff",
   "accent2": "#a78bfa",
-  "customBg": "builtin:sunflower-field",
+  "customBg": "builtin:aurora-drift",
   "bgDim": 0.12,
   "glassOpacity": 0.22,
   "border": 0.46,

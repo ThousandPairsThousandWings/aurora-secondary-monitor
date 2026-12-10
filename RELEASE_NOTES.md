@@ -1,10 +1,10 @@
-# AURORA 1.10.1
+# AURORA 1.10.2
 
 AURORA 副屏硬件监控面板，Windows 桌面应用。
 
 ## 下载
 
-- `AURORA-Setup-1.10.1.exe`：Windows 安装包
+- `AURORA-Setup-1.10.2.exe`：Windows 安装包
 - 默认安装目录：`C:\Program Files\AURORA`
 - 安装、卸载需要管理员权限（UAC）
 
@@ -19,6 +19,12 @@ AURORA 副屏硬件监控面板，Windows 桌面应用。
 - 自定义组件支持 HTML / CSS / JavaScript / props
 - 动画支持系统预设与自定义逐帧代码
 - 导入别人做好的布局或扩展，导出当前布局
+
+## 1.10.2 壁纸替换
+
+- 默认壁纸改为程序生成的原创 **极光雪原**（2560×1440，CC0）
+- 移除用户提供的向日葵壁纸及相关截图
+- 壁纸库与默认配置、欢迎页、文档同步更新
 
 ## 1.10.1 内存优化
 

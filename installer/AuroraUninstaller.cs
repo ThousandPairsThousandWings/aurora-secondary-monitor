@@ -9,8 +9,8 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyTitle("AURORA 卸载程序")]
 [assembly: System.Reflection.AssemblyProduct("AURORA 副屏监控")]
 [assembly: System.Reflection.AssemblyCompany("AURORA Studio")]
-[assembly: System.Reflection.AssemblyVersion("1.10.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.10.1.0")]
+[assembly: System.Reflection.AssemblyVersion("1.10.2.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.10.2.0")]
 
 internal static class AuroraUninstaller
 {

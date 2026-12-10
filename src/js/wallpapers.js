@@ -1,9 +1,9 @@
 export const WALLPAPERS = [
   {
-    id: 'sunflower-field',
-    name: '向日葵花海',
-    note: '暖阳花海 · 夏日微风',
-    file: 'sunflower-field.jpg'
+    id: 'aurora-drift',
+    name: '极光雪原',
+    note: '原创生成 · 极光月夜', 
+    file: 'aurora-drift.jpg'
   },
   {
     id: 'aurora-veil',

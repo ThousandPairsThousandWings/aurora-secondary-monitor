@@ -8,7 +8,7 @@
     "preset": "custom",
     "accent": "#66e3ff",
     "accent2": "#a78bfa",
-    "customBg": "builtin:sunflower-field",
+    "customBg": "builtin:aurora-drift",
     "bgDim": 0.12,
     "bgBlur": 0,
     "glassOpacity": 0.22,

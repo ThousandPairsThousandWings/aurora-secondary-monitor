@@ -14,13 +14,13 @@ using Microsoft.CSharp;
 [assembly: AssemblyProduct("AURORA 副屏监控")]
 [assembly: AssemblyCompany("AURORA Studio")]
 [assembly: AssemblyDescription("AURORA 副屏监控安装程序")]
-[assembly: AssemblyVersion("1.10.1.0")]
-[assembly: AssemblyFileVersion("1.10.1.0")]
+[assembly: AssemblyVersion("1.10.2.0")]
+[assembly: AssemblyFileVersion("1.10.2.0")]
 
 internal static class AuroraSetup
 {
     private const string ProductName = "AURORA 副屏监控";
-    private const string ProductVersion = "1.10.1";
+    private const string ProductVersion = "1.10.2";
     private const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\AuroraMonitor";
     private const string AppKey = @"Software\AURORA\AuroraMonitor";
 

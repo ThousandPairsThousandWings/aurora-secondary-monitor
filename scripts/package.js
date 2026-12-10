@@ -47,8 +47,8 @@ if (fs.existsSync(rcedit) && fs.existsSync(icon)) {
   const result = spawnSync(rcedit, [
     targetExe,
     '--set-icon', icon,
-    '--set-file-version', '1.10.1.0',
-    '--set-product-version', '1.10.1.0',
+    '--set-file-version', '1.10.2.0',
+    '--set-product-version', '1.10.2.0',
     '--set-version-string', 'ProductName', 'AURORA 副屏监控',
     '--set-version-string', 'FileDescription', 'AURORA 液态玻璃副屏硬件监控面板',
     '--set-version-string', 'CompanyName', 'AURORA Studio',
